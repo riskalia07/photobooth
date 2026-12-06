@@ -304,9 +304,14 @@
         }
 
         // filter hanya untuk video, frame digambar sesudahnya tanpa filter
-        ctx.filter = filterSelect.value;
-        ctx.drawImage(video, sx, sy, sWidth, sHeight, 0, 0, targetSize, targetSize);
-        ctx.filter = 'none';
+        // gambar video dibalik (mirror) supaya sama dengan preview
+ctx.save();
+ctx.translate(targetSize, 0);
+ctx.scale(-1, 1);
+ctx.filter = filterSelect.value;
+ctx.drawImage(video, sx, sy, sWidth, sHeight, 0, 0, targetSize, targetSize);
+ctx.restore();
+ctx.filter = 'none';
 
         const frameImg = await loadFrameOnce('frame.png');
         if (frameImg) {
