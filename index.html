@@ -263,7 +263,7 @@
 
       // ---------- Frame (di-cache supaya tidak load ulang tiap capture) ----------
       let currentFrame = 'frame.png';   // '' = tanpa frame
-const frameCache = {};            // simpan frame yang sudah dimuat
+const frameCache = {};            // satu cache per nama file
 
 function loadFrameOnce(src) {
   if (!src) return Promise.resolve(null);
@@ -280,7 +280,6 @@ function loadFrameOnce(src) {
   });
 }
 
-// ganti frame di preview + simpan pilihan untuk capture
 function setFrame(src) {
   currentFrame = src;
   const overlay = document.getElementById('frameOverlayImg');
