@@ -382,11 +382,10 @@ ctx.drawImage(video, sx, sy, sWidth, sHeight, 0, 0, targetSize, targetSize);
 ctx.restore();
 ctx.filter = 'none';
 
-        const frameImg = await loadFrameOnce('frame.png');
+        const frameImg = await loadFrameOnce(currentFrame);
 if (frameImg) {
   ctx.drawImage(frameImg, 0, 0, targetSize, targetSize);
 }
-
         return canvas.toDataURL('image/png');
       }
 
