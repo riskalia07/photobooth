@@ -80,6 +80,39 @@
       border: 2px solid #ffffff;
       background: #f3e8ff;
     }
+    .frame-option {
+  width: 64px;
+  height: 64px;
+  border-radius: 1rem;
+  border: 3px solid rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.4);
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.15s;
+  flex-shrink: 0;
+  padding: 0;
+  position: relative;
+}
+.frame-option img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.frame-option.active {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79,70,229,0.35);
+  transform: scale(1.06);
+}
+.frame-option:active { transform: scale(0.94); }
+.frame-option .none-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #374151;
+}
     .download-btn-mini {
       background: #3b82f6;
       color: white;
@@ -139,6 +172,21 @@
         <img src="frame.png" alt="photo frame" class="frame-overlay" id="frameOverlayImg" onerror="this.style.display='none'">
         <div id="camMsg" class="cam-msg"></div>
       </div>
+      <!-- Pilih frame -->
+<div class="w-full">
+  <p class="text-white/90 text-xs font-semibold text-center mb-2 drop-shadow">🖼️ Pilih frame</p>
+  <div id="frameSelector" class="flex gap-3 justify-center overflow-x-auto no-scrollbar py-1">
+    <button type="button" class="frame-option active" data-frame="frame.png" aria-label="Frame 1">
+      <img src="frame.png" alt="Frame 1" onerror="this.style.display='none'">
+    </button>
+    <button type="button" class="frame-option" data-frame="frame2.png" aria-label="Frame 2">
+      <img src="frame2.png" alt="Frame 2" onerror="this.style.display='none'">
+    </button>
+    <button type="button" class="frame-option" data-frame="" aria-label="Tanpa frame">
+      <div class="none-label">Tanpa<br>frame</div>
+    </button>
+  </div>
+</div>
 
       <!-- Kontrol -->
       <div class="flex flex-col sm:flex-row gap-3 w-full justify-center items-center mt-1">
@@ -199,7 +247,7 @@
       let mediaStream = null;
       let isProcessing = false;
       let countdownInterval = null;
-      let cachedFrame;          // undefined = belum dicoba, null = tidak ada, Image = siap
+               // undefined = belum dicoba, null = tidak ada, Image = siap
 
       const EMPTY_HTML = '✨ Belum ada foto, klik Capture ✨';
       const EMPTY_CLASS = 'text-white/80 text-sm italic text-center w-full py-8 whitespace-nowrap';
@@ -214,20 +262,42 @@
       }
 
       // ---------- Frame (di-cache supaya tidak load ulang tiap capture) ----------
-      function loadFrameOnce(src) {
-        if (cachedFrame !== undefined) return Promise.resolve(cachedFrame);
-        return new Promise((resolve) => {
-          const img = new Image();
-          img.onload = () => { cachedFrame = img; resolve(img); };
-          img.onerror = () => {
-            console.warn('Frame tidak ditemukan: ' + src + ', foto tanpa overlay.');
-            cachedFrame = null;
-            resolve(null);
-          };
-          img.src = src;
-        });
-      }
+      let currentFrame = 'frame.png';   // '' = tanpa frame
+const frameCache = {};            // simpan frame yang sudah dimuat
 
+function loadFrameOnce(src) {
+  if (!src) return Promise.resolve(null);
+  if (frameCache[src] !== undefined) return Promise.resolve(frameCache[src]);
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => { frameCache[src] = img; resolve(img); };
+    img.onerror = () => {
+      console.warn('Frame tidak ditemukan: ' + src);
+      frameCache[src] = null;
+      resolve(null);
+    };
+    img.src = src;
+  });
+}
+
+// ganti frame di preview + simpan pilihan untuk capture
+function setFrame(src) {
+  currentFrame = src;
+  const overlay = document.getElementById('frameOverlayImg');
+  if (src) {
+    overlay.style.display = '';
+    overlay.src = src;
+  } else {
+    overlay.style.display = 'none';
+  }
+  document.querySelectorAll('.frame-option').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.frame === src);
+  });
+}
+
+document.querySelectorAll('.frame-option').forEach(btn => {
+  btn.addEventListener('click', () => setFrame(btn.dataset.frame));
+});
       // ---------- Kamera ----------
       async function initMobileCamera() {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -314,9 +384,9 @@ ctx.restore();
 ctx.filter = 'none';
 
         const frameImg = await loadFrameOnce('frame.png');
-        if (frameImg) {
-          ctx.drawImage(frameImg, 0, 0, targetSize, targetSize);
-        }
+if (frameImg) {
+  ctx.drawImage(frameImg, 0, 0, targetSize, targetSize);
+}
 
         return canvas.toDataURL('image/png');
       }
