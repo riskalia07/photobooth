@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#d48dee">
-  <title>Photobooth · Foto Booth Mobile</title>
+  <title>Photobooth · photobooth⋆.˚</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
   <style>
@@ -162,8 +162,8 @@
     <div class="gradient-bg-mobile rounded-[2rem] shadow-2xl p-5 md:p-7 flex flex-col items-center gap-5 transition-all">
 
       <div class="text-center">
-        <h1 class="text-5xl md:text-6xl font-light text-white drop-shadow-lg tracking-tight">📸 photobooth</h1>
-        <p class="text-white/80 text-sm mt-1 font-medium">Tap capture • filter seru • simpan momen</p>
+        <h1 class="text-5xl md:text-6xl font-light text-white drop-shadow-lg tracking-tight">📸 photobooth by strawberryna_7</h1>
+        <p class="text-white/80 text-sm mt-1 font-medium">pilih frame • filter • Capture</p>
       </div>
 
       <!-- AREA KAMERA + FRAME OVERLAY -->
@@ -182,6 +182,9 @@
     <button type="button" class="frame-option" data-frame="frame2.png" aria-label="Frame 2">
       <img src="frame2.png" alt="Frame 2" onerror="this.style.display='none'">
     </button>
+    <button type="button" class="frame-option" data-frame="frame3.png" aria-label="Frame 3">
+      <img src="frame3.png" alt="Frame 3" onerror="this.style.display='none'">
+    </button>
     <button type="button" class="frame-option" data-frame="" aria-label="Tanpa frame">
       <div class="none-label">Tanpa<br>frame</div>
     </button>
@@ -197,7 +200,7 @@
             <option value="sepia(100%)">🤎 Sepia</option>
             <option value="brightness(115%) contrast(105%)">☀️ Bright+</option>
             <option value="contrast(125%)">⚡ High Contrast</option>
-            <option value="contrast(105%) saturate(140%) hue-rotate(180deg)">❄️ Cool Ice</option>
+            <option value="contrast(50%) saturate(60%) hue-rotate(180deg)">❄️ Cool Ice</option>
             <option value="saturate(150%) hue-rotate(10deg) brightness(102%)">🍁 Warm Gold</option>
             <option value="grayscale(50%) contrast(110%)">🎞️ Vintage</option>
           </select>
@@ -210,26 +213,26 @@
         </div>
 
         <button id="captureButton" class="bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-bold py-3 px-8 rounded-full shadow-lg transition-all flex items-center gap-2 text-lg justify-center w-full sm:w-auto">
-          <span>📷</span> Capture
+          <span>ᯓ✦∘˙</span> Capture
         </button>
       </div>
 
       <!-- GALERI -->
       <div class="w-full mt-3">
         <div class="flex justify-between items-center px-1 mb-2">
-          <h2 class="text-white font-semibold text-base md:text-lg drop-shadow flex items-center gap-1">🖼️ Galeri fotomu</h2>
+          <h2 class="text-white font-semibold text-base md:text-lg drop-shadow flex items-center gap-1">⌗ ⋮ photo mu❤︎</h2>
           <button id="clearAllBtn" class="text-xs bg-white/30 hover:bg-white/50 rounded-full px-3 py-1.5 text-gray-800 font-medium transition active:scale-95">
             Hapus semua
           </button>
         </div>
 
         <div id="photoGallery" class="gallery-horizontal no-scrollbar rounded-2xl bg-black/20 backdrop-blur-sm min-h-[180px] items-center">
-          <div id="emptyGalleryMsg" class="text-white/80 text-sm italic text-center w-full py-8 whitespace-nowrap">✨ Belum ada foto, klik Capture ✨</div>
+          <div id="emptyGalleryMsg" class="text-white/80 text-sm italic text-center w-full py-8 whitespace-nowrap">.✦ ݁˖Belum ada foto, klik Capture.✦ ݁˖</div>
         </div>
-        <p class="text-[11px] text-white/70 text-center mt-2">Geser ke kanan untuk lihat semua foto 📲</p>
+        <p class="text-[11px] text-white/70 text-center mt-2">Geser ke kanan untuk lihat semua foto →</p>
       </div>
     </div>
-    <div class="text-center text-gray-600 text-[11px] mt-4 opacity-70">📸 Preview &amp; hasil foto tidak mirror • Frame otomatis terpasang</div>
+    <div class="text-center text-gray-600 text-[11px] mt-4 opacity-70">tag me x : strawberryna_7 and meowjay_7</div>
   </main>
 
   <script>
